@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>🚀 Ultimate AI Bevco</title>
+
+<script src="https://unpkg.com/ml5@latest/dist/ml5.min.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+margin:0;
+background: linear-gradient(45deg,#000428,#004e92);
+color:white;
+}
+
+.logo{
+width:150px;
+border-radius:50%;
+margin-top:20px;
+animation: pulse 3s infinite;
+}
+
+@keyframes pulse{
+50%{
+box-shadow:0 0 50px #00eaff;
+transform:scale(1.05);
+}
+}
+
+.card{
+background: rgba(255,255,255,0.1);
+margin:15px;
+padding:20px;
+border-radius:20px;
+backdrop-filter: blur(15px);
+}
+
+button{
+padding:15px;
+width:80%;
+margin:10px;
+border:none;
+border-radius:12px;
+font-size:16px;
+background: linear-gradient(45deg,#ff512f,#dd2476);
+color:white;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<img src="logo.png" class="logo">
+
+<h1>🍾 Ultimate AI Bevco</h1>
+
+<video id="video" width="300" autoplay></video>
+
+<div class="card">
+
+<h3>💬 Voice AI</h3>
+
+<button onclick="startVoice()">🎤 Speak Bottle Name</button>
+
+<h2 id="voiceText"></h2>
+
+</div>
+
+<div class="card">
+
+<h3>💰 Split Bill</h3>
+
+<input type="number" id="price" placeholder="Total Price"><br>
+<input type="number" id="people" placeholder="People"><br>
+
+<button onclick="splitBill()">Calculate</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+
+/* Camera AI */
+navigator.mediaDevices.getUserMedia({video:true})
+.then(stream=>{
+document.getElementById("video").srcObject=stream;
+});
+
+/* Voice AI */
+function startVoice(){
+
+let recognition = new (window.SpeechRecognition ||
+window.webkitSpeechRecognition)();
+
+recognition.start();
+
+recognition.onresult = function(event){
+
+let text = event.results[0][0].transcript;
+
+document.getElementById("voiceText").innerHTML =
+"🔎 You said: " + text;
+
+}
+}
+
+/* Bill AI */
+function splitBill(){
+
+let price = document.getElementById("price").value;
+let people = document.getElementById("people").value;
+
+let each = price / people;
+
+document.getElementById("result").innerHTML =
+"💰 Each Person Pays ₹" + each.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>
